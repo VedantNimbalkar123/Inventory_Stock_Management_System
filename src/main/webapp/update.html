@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Update Stock</title>
+</head>
+<body style="text-align:center; font-family:Arial">
+
+    <h1 style="color:blue">Update Product Stock</h1>
+
+   <form action="updateStock" method="post">
+
+    <input type="number" name="productId" placeholder="Product ID" required>
+    <input type="number" name="quantity" placeholder="Quantity" required>
+
+    <select name="type" required>
+        <option value="IN">Stock IN</option>
+        <option value="OUT">Stock OUT</option>
+    </select>
+
+    <button type="submit">Update Stock</button>
+</form>
+
+    <br>
+    <a href="dashboard.html">⬅ Back to Dashboard</a>
+
+</body>
+</html>
