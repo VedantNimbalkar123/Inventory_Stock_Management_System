@@ -13,14 +13,12 @@ import jakarta.servlet.http.HttpSession;
 
 import dao.ProductDaoImpl;
 import pojos.Product;
-
 @WebServlet("/viewProducts")
 public class ViewProductServlet extends HttpServlet {
 
-  
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	@Override
+    @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException {
 
@@ -36,18 +34,24 @@ public class ViewProductServlet extends HttpServlet {
         try {
             List<Product> list = new ProductDaoImpl().getAllProducts();
 
+            out.println("<html><body>");
             out.println("<h2>Products</h2>");
 
+            out.println("<table border='1' cellpadding='8'>");
+            out.println("<tr><th>ID</th><th>Name</th><th>Price</th><th>Quantity</th></tr>");
+
             for (Product p : list) {
-                out.println(
-                        p.getProductId() + " | " +
-                        p.getProductName() + " | " +
-                        p.getPrice() + " | " +
-                        p.getQuantity() + "<br>"
-                );
+                out.println("<tr>");
+                out.println("<td>" + p.getProductId() + "</td>");
+                out.println("<td>" + p.getProductName() + "</td>");
+                out.println("<td>" + p.getPrice() + "</td>");
+                out.println("<td>" + p.getQuantity() + "</td>");
+                out.println("</tr>");
             }
 
-            out.println("<br><a href='dashboard'>Back to Dashboard</a>");
+            out.println("</table>");
+            out.println("<br><a href='dashboard'>⬅ Back to Dashboard</a>");
+            out.println("</body></html>");
 
         } catch (Exception e) {
             e.printStackTrace();
